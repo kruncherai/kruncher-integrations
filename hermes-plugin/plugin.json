@@ -1,0 +1,66 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "kruncher",
+  "version": "1.0.0",
+  "description": "Kruncher for Hermes: search your private-markets pipeline, read company reports, deal scores and investment memos, explore investors, funds and relationships, and run research on companies and people, through Kruncher's hosted MCP server. Sign in with your Kruncher account.",
+  "author": {
+    "name": "Kruncher",
+    "email": "support@kruncher.ai",
+    "url": "https://kruncher.ai"
+  },
+  "homepage": "https://kruncher.ai",
+  "repository": "https://github.com/kruncherai/kruncher-integrations",
+  "license": "MIT",
+  "keywords": [
+    "kruncher",
+    "private markets",
+    "venture capital",
+    "private equity",
+    "deal flow",
+    "due diligence",
+    "portfolio monitoring",
+    "investment memo",
+    "fund analysis",
+    "mcp"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "kruncher": {
+          "costs": {
+            "create_company": {
+              "credits": [
+                0,
+                3
+              ],
+              "note": "0 for a bookmark; a full analysis uses the report type's credit cost (1 by default)"
+            },
+            "research_person": {
+              "credits": [
+                0,
+                6.2
+              ],
+              "note": "charged from actual usage only when the run completes"
+            },
+            "add_person": {
+              "credits": [
+                0,
+                0.2
+              ],
+              "note": "per person; 0 when Kruncher already holds the person"
+            },
+            "query_data_source": {
+              "credits": [
+                0,
+                4
+              ],
+              "note": "proportional to the upstream provider's cost"
+            }
+          },
+          "spend_limit": 20,
+          "cost_unit": "credits"
+        }
+      }
+    }
+  }
+}
