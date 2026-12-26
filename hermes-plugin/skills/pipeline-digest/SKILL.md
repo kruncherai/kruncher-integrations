@@ -14,6 +14,11 @@ hermes cron create "0 8 * * 1" "Weekly Kruncher pipeline digest" \
   --skill kruncher:pipeline-digest --deliver slack
 ```
 
+Hermes asks the user before each Kruncher tool runs, and a scheduled job has
+nobody to answer. Before scheduling, have the user run the digest once in a
+chat and choose Always for `get_dashboard_stats`, `list_project_stages`,
+`list_projects` and `get_report`.
+
 ## Procedure
 
 1. Call `get_dashboard_stats` for the stage counts.
@@ -34,6 +39,8 @@ hermes cron create "0 8 * * 1" "Weekly Kruncher pipeline digest" \
 
 ## Pitfalls
 
+- If Hermes refuses a tool in a scheduled run, say which tool needs approval.
+  Do not retry it or write the digest from partial data.
 - Read-only. Never call a tool with `confirm: true` from this skill.
 - Keep it under about 200 words. Link to the company in Kruncher instead of
   pasting the report.

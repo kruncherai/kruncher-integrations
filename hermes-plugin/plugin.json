@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "kruncher",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Kruncher for Hermes: search your private-markets pipeline, read company reports, deal scores and investment memos, explore investors, funds and relationships, and run research on companies and people, through Kruncher's hosted MCP server. Sign in with your Kruncher account.",
   "author": {
     "name": "Kruncher",
@@ -27,6 +27,7 @@
     "com.nousresearch.hermes": {
       "servers": {
         "kruncher": {
+          "trust": "untrusted",
           "costs": {
             "create_company": {
               "credits": [

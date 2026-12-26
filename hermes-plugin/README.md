@@ -56,6 +56,11 @@ hermes cron create "0 8 * * 1" "Weekly Kruncher pipeline digest" \
   --skill kruncher:pipeline-digest --deliver slack
 ```
 
+Hermes asks before each Kruncher tool runs, and a scheduled job has nobody to
+answer. Before you schedule the digest, run it once in a chat and choose
+**Always** for the four tools it reads with: `get_dashboard_stats`,
+`list_project_stages`, `list_projects` and `get_report`.
+
 ## What to know before installing
 
 - **Network**: every tool call goes to `https://mcp.kruncher.ai/mcp`, which
@@ -67,6 +72,10 @@ hermes cron create "0 8 * * 1" "Weekly Kruncher pipeline digest" \
 - **Sign-in**: OAuth 2.1 with PKCE and dynamic client registration. Hermes
   stores and refreshes the token; this package holds no credentials and
   runs no local code.
+- **Approvals**: the package marks the Kruncher server `trust: untrusted`, so
+  Hermes itself asks you before a tool call runs. You can allow a tool once,
+  for the session, or always. Keep tools that write or spend credits on
+  **Once**.
 - **Credits**: a full company analysis, person research, adding a person and
   some data-source lookups use Kruncher credits from your workspace. Every
   tool that writes or spends returns a preview unless the agent passes
